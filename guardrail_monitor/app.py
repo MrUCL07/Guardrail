@@ -362,7 +362,6 @@ with tab_pipeline:
             used_cloud_fallback = False
 
             def handle_event(event: dict):
-                nonlocal summary
                 etype = event.get("type")
 
                 if etype == "token":
@@ -401,7 +400,7 @@ with tab_pipeline:
                             )
 
                 elif etype == "summary":
-                    summary = event
+                    summary.update(event)
 
             try:
                 with httpx.Client(timeout=8.0) as client:
